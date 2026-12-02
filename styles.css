@@ -1537,25 +1537,62 @@ body.nav-locked { overflow: hidden; }
 .links-section { padding-block: clamp(48px, 8vw, 96px); scroll-margin-top: 82px; }
 .links-card {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(22px, 4vw, 42px);
-  max-width: 860px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  align-items: stretch;
+  max-width: 1000px;
   margin: 0 auto;
-  padding: clamp(22px, 5vw, 48px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: radial-gradient(ellipse at top left, var(--navy-soft), transparent 65%), var(--surface);
+  background: var(--surface);
 }
-.links-portrait { border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+.links-content {
+  align-self: center;
+  min-width: 0;
+  padding: clamp(24px, 5vw, 58px);
+}
+.links-portrait {
+  display: block;
+  margin-bottom: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
 .links-content .section-title { margin-bottom: 12px; }
-.links-content p { max-width: 52ch; color: var(--text-dim); }
-.links-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.links-content p { max-width: 48ch; color: var(--text-dim); }
+.links-donate-panel {
+  min-width: 0;
+  min-block-size: 29rem;
+  padding: clamp(90px, 16vw, 175px) clamp(18px, 4vw, 48px) clamp(32px, 6vw, 70px);
+  border-start-end-radius: calc(var(--radius) - 1px);
+  border-end-end-radius: calc(var(--radius) - 1px);
+  background:
+    radial-gradient(ellipse at 84% 37%, rgba(230,57,70,.28), transparent 58%),
+    radial-gradient(ellipse at 82% 84%, #264870 0, transparent 67%),
+    linear-gradient(90deg, var(--surface) 0%, #141a29 48%, #1d1a36 100%);
+}
+.links-actions { position: sticky; top: max(94px, 32vh); display: flex; justify-content: flex-end; }
+.links-actions .btn {
+  max-width: 100%;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  box-shadow: 0 16px 36px rgba(0,0,0,.5), 0 0 32px rgba(230,57,70,.26);
+}
 .follow-links { display: inline-block; margin-top: 14px; color: var(--text); text-decoration: underline; text-underline-offset: .22em; }
 .links-card a:focus-visible, .follow-links:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
-@media (max-width: 600px) {
+/* Unlike overflow:hidden, clip does not create a scroll container for sticky descendants. */
+@supports (overflow: clip) { body { overflow-x: clip; } }
+@media (max-width: 640px) {
   .links-card { grid-template-columns: minmax(0, 1fr); }
   .links-portrait { width: 80px; height: 80px; }
-  .links-actions { display: grid; }
-  .links-actions .btn { justify-content: center; text-align: center; white-space: normal; }
+  .links-donate-panel {
+    min-block-size: 13rem;
+    padding: 63px 18px 28px;
+    border-start-end-radius: 0;
+    border-end-start-radius: calc(var(--radius) - 1px);
+    background:
+      radial-gradient(ellipse at 87% 51%, rgba(230,57,70,.23), transparent 59%),
+      linear-gradient(180deg, var(--surface), #23243d 100%);
+  }
+  .links-actions { top: 90px; }
 }

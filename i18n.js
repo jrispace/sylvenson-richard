@@ -2,6 +2,11 @@
    Author: JRiSpace | Sylvenson Richard */
 const I18N = {
   en: {
+    "links.tag": "Connect & support",
+    "links.title": "Find me online",
+    "links.desc": "Explore my work, follow me on social media, or get in touch to support what I create.",
+    "links.support": "Donate via LinknaBio",
+    "links.jump": "All my links and ways to support",
     'bnav.home': 'Home', 'bnav.about': 'About', 'bnav.services': 'Services',
     'bnav.work': 'Work', 'bnav.contact': 'Contact',
     'nav.about': 'About', 'nav.expertise': 'Expertise', 'nav.services': 'Services',
@@ -143,6 +148,11 @@ const I18N = {
     'wa.label': 'Chat with me on WhatsApp',
 },
   fr: {
+    "links.tag": "Liens et soutien",
+    "links.title": "Retrouvez-moi en ligne",
+    "links.desc": "Découvrez mon travail, suivez-moi sur les réseaux ou contactez-moi pour soutenir mes projets.",
+    "links.support": "Faire un don via LinknaBio",
+    "links.jump": "Tous mes liens et les façons de me soutenir",
     'bnav.home': 'Accueil', 'bnav.about': 'À propos', 'bnav.services': 'Services',
     'bnav.work': 'Travaux', 'bnav.contact': 'Contact',
     'nav.about': 'À propos', 'nav.expertise': 'Expertise', 'nav.services': 'Services',
@@ -284,6 +294,11 @@ const I18N = {
     'wa.label': 'Parlez-moi sur WhatsApp',
 },
   ht: {
+    "links.tag": "Lyen ak sipò",
+    "links.title": "Jwenn mwen sou entènèt",
+    "links.desc": "Dekouvri travay mwen, swiv mwen sou rezo sosyal yo oswa kontakte mwen pou soutni pwojè mwen yo.",
+    "links.support": "Fè yon don sou LinknaBio",
+    "links.jump": "Tout lyen mwen yo ak fason pou soutni mwen",
     'bnav.home': 'Lakay', 'bnav.about': 'Konsènan', 'bnav.services': 'Sèvis',
     'bnav.work': 'Travay', 'bnav.contact': 'Kontak',
     'nav.about': 'Konsènan', 'nav.expertise': 'Ekspètiz', 'nav.services': 'Sèvis',
@@ -424,6 +439,11 @@ const I18N = {
     'wa.label': 'Pale avè m sou WhatsApp',
 },
   es: {
+    "links.tag": "Enlaces y apoyo",
+    "links.title": "Encuéntrame en línea",
+    "links.desc": "Conoce mi trabajo, sígueme en redes o escríbeme para apoyar lo que hago.",
+    "links.support": "Donar en LinknaBio",
+    "links.jump": "Todos mis enlaces y formas de apoyar",
     'bnav.home': 'Inicio', 'bnav.about': 'Sobre mí', 'bnav.services': 'Servicios',
     'bnav.work': 'Trabajos', 'bnav.contact': 'Contacto',
     'nav.about': 'Sobre mí', 'nav.expertise': 'Experiencia', 'nav.services': 'Servicios',

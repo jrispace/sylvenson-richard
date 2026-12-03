@@ -581,3 +581,32 @@ loadCatalogue();
     progress();
   });
 })();
+
+const paymentTrigger = document.getElementById('payment-trigger');
+const paymentDialog = document.getElementById('payment-options');
+if (paymentTrigger && typeof paymentDialog?.showModal === 'function') {
+  paymentTrigger.setAttribute('aria-haspopup', 'dialog');
+  paymentTrigger.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (!paymentDialog.open) paymentDialog.showModal();
+  });
+}
+
+const interacCopy = document.getElementById('interac-copy');
+const interacEmail = document.getElementById('interac-email');
+const interacNotice = document.getElementById('interac-status');
+if (interacCopy && interacEmail && interacNotice && navigator.clipboard?.writeText) {
+  const [copied, copyError] = interacNotice.children;
+  interacCopy.hidden = false;
+  interacCopy.addEventListener('click', async () => {
+    copied.hidden = true;
+    copyError.hidden = true;
+    try {
+      await navigator.clipboard.writeText(interacEmail.textContent.trim());
+      copied.hidden = false;
+    } catch {
+      copyError.hidden = false;
+    }
+  });
+}

@@ -1609,3 +1609,47 @@ body.nav-locked { overflow: hidden; }
   }
   .links-actions { top: 90px; }
 }
+
+/* Payment options */
+.payment-dialog:not([open]):not(:target) { display: none; }
+.payment-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(28rem, calc(100% - 2rem));
+  height: fit-content;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  background: radial-gradient(ellipse at top right, var(--navy-soft), transparent 75%), var(--surface);
+  color: var(--text);
+  color-scheme: dark;
+  box-shadow: 0 1rem 4rem #0008;
+}
+.payment-dialog:not([open]):target { display: block; z-index: 100001; box-shadow: 0 0 0 100vmax #07080ccc; }
+.payment-dialog::backdrop { background: #07080ccc; }
+.payment-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; }
+.payment-dialog-header h3 { font-family: var(--font-display); font-size: clamp(1.2rem, 5vw, 1.5rem); line-height: 1.2; }
+.payment-close { display: inline-flex; align-items: center; min-height: 44px; padding: .35rem .65rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--surface-2); color: var(--text); font: inherit; text-decoration: none; cursor: pointer; }
+.payment-dialog[open] .payment-close-fallback, .payment-dialog:not([open]) form { display: none; }
+.payment-option { display: flex; align-items: center; gap: .85rem; min-height: 64px; padding: .65rem .85rem; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: .75rem; text-decoration: none; }
+.payment-option + .payment-option { margin-top: .6rem; }
+.payment-option:hover, .payment-close:hover { background: var(--accent-soft); border-color: var(--accent); }
+.payment-option svg { flex: 0 0 24px; }
+.payment-option small { display: block; color: var(--text-dim); }
+.payment-dialog :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.payment-interac { margin-top: .6rem; }
+.payment-interac summary { cursor: pointer; list-style: none; }
+.payment-interac summary::-webkit-details-marker { display: none; }
+.payment-interac .payment-chevron { margin-inline-start: auto; flex: 0 0 18px; color: var(--text-dim); }
+.payment-interac[open] .payment-chevron { transform: rotate(180deg); }
+.interac-details { padding: .85rem; margin-top: .4rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--bg-alt); font-size: .9rem; }
+.interac-email { display: block; margin: .35rem 0 .7rem; overflow-wrap: anywhere; user-select: all; font-weight: 600; }
+.interac-details [hidden] { display: none; }
+.interac-status { color: var(--text-dim); }
+.interac-status span:not([hidden]) { display: block; margin-top: .4rem; }

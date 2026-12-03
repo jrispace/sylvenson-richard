@@ -465,7 +465,7 @@
       <div class="links-donate-panel">
         <div class="links-actions">
           <p class="links-invitation" data-i18n="links.invite">Pay for a service or donate</p>
-          <a href="https://linknabio.gg/sylvenson-richard" class="btn btn-primary">
+          <a href="#payment-options" id="payment-trigger" class="btn btn-primary">
             <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
               <path d="M2.5 10h19M6.5 15h3"/>
@@ -477,6 +477,44 @@
     </div>
   </div>
 </section>
+
+
+  <dialog class="payment-dialog" id="payment-options" aria-labelledby="payment-title">
+    <div class="payment-dialog-header">
+      <h3 id="payment-title" data-i18n="links.paymentTitle">Choose how to pay</h3>
+      <a href="#my-links" class="payment-close payment-close-fallback" data-i18n="links.paymentClose">Close</a>
+      <form method="dialog">
+        <button class="payment-close" type="submit" data-i18n="links.paymentClose" autofocus>Close</button>
+      </form>
+    </div>
+    <a class="payment-option" href="https://linknabio.gg/sylvenson-richard">
+      <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#32bcad" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.2" y="4.2" width="15.6" height="15.6" rx="3" transform="rotate(45 12 12)"/><path d="M3 8h3.6c.6 0 1.1.2 1.5.6l2.8 2.8a1.6 1.6 0 0 0 2.2 0l2.8-2.8c.4-.4.9-.6 1.5-.6H21M3 16h3.6c.6 0 1.1-.2 1.5-.6l2.8-2.8a1.6 1.6 0 0 1 2.2 0l2.8 2.8c.4.4.9.6 1.5.6H21"/></svg>
+      <span><strong>Pix</strong><small>LinknaBio</small></span>
+    </a>
+    <a class="payment-option" href="https://donate.stripe.com/aEUg0AdFs1BR6Jy6ou">
+      <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+              <path d="M2.5 10h19M6.5 15h3"/>
+            </svg>
+      <span><strong data-i18n="links.paymentCard">Debit or credit card</strong><small>Stripe</small></span>
+    </a>
+    <details class="payment-interac">
+      <summary class="payment-option">
+        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f3bf34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg>
+        <span><strong>Interac e-Transfer</strong><small data-i18n="links.interacMeta">For bank transfers in Canada</small></span>
+        <svg class="payment-chevron" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="interac-details">
+        <p data-i18n="links.interacHelp">Send your Interac e-Transfer to:</p>
+        <span class="interac-email" id="interac-email">jrispacemarketing@gmail.com</span>
+        <button class="payment-close" id="interac-copy" type="button" data-i18n="links.interacCopy" hidden>Copy email</button>
+        <div class="interac-status" id="interac-status" role="status">
+          <span data-i18n="links.interacCopied" hidden>Email copied.</span>
+          <span data-i18n="links.interacCopyError" hidden>Couldn’t copy. Select and copy the email manually.</span>
+        </div>
+      </div>
+    </details>
+  </dialog>
 
 <!-- ===== CONTACT ===== -->
 <section class="section contact" id="contact">

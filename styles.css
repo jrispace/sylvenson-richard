@@ -1570,9 +1570,22 @@ body.nav-locked { overflow: hidden; }
     radial-gradient(ellipse at 82% 84%, #264870 0, transparent 67%),
     linear-gradient(90deg, var(--surface) 0%, #141a29 48%, #1d1a36 100%);
 }
-.links-actions { position: sticky; top: max(94px, 32vh); display: flex; justify-content: flex-end; }
+.links-actions { position: sticky; top: max(94px, 32vh); display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.links-invitation {
+  max-width: 16ch;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+  line-height: 1.08;
+  letter-spacing: -.038em;
+  text-transform: uppercase;
+  text-align: end;
+  text-wrap: balance;
+}
 .links-actions .btn {
   max-width: 100%;
+  gap: 9px;
   justify-content: center;
   text-align: center;
   white-space: normal;

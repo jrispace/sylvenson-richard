@@ -586,6 +586,23 @@ const paymentTrigger = document.getElementById('payment-trigger');
 const paymentDialog = document.getElementById('payment-options');
 if (paymentTrigger && typeof paymentDialog?.showModal === 'function') {
   paymentTrigger.setAttribute('aria-haspopup', 'dialog');
+  const isOnPaymentBackdrop = (event) => {
+    if (event.target !== paymentDialog) return false;
+    const { left, top, right, bottom } = paymentDialog.getBoundingClientRect();
+    return event.clientX < left || event.clientX >= right ||
+      event.clientY < top || event.clientY >= bottom;
+  };
+  let paymentStartedOutside = false;
+  paymentDialog.addEventListener('pointerdown', (event) => {
+    paymentStartedOutside = event.isPrimary && isOnPaymentBackdrop(event);
+  });
+  paymentDialog.addEventListener('pointercancel', () => {
+    paymentStartedOutside = false;
+  });
+  paymentDialog.addEventListener('click', (event) => {
+    if (paymentStartedOutside && isOnPaymentBackdrop(event)) paymentDialog.close();
+    paymentStartedOutside = false;
+  });
   paymentTrigger.addEventListener('click', (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

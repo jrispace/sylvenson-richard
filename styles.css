@@ -1653,3 +1653,6 @@ body.nav-locked { overflow: hidden; }
 .interac-details [hidden] { display: none; }
 .interac-status { color: var(--text-dim); }
 .interac-status span:not([hidden]) { display: block; margin-top: .4rem; }
+
+.song-services { display:flex; flex-wrap:wrap; gap:5px 11px; justify-content:flex-end; }
+.song-services .spotify-symbol { color:#1ed760; flex:none; }

@@ -2,12 +2,12 @@ name: Sync catalogue
 
 # Rebuilds books.json / songs.json (and their artwork) from the live sources:
 #   books → Amazon Kindle store, filtered by author name
-#   songs → Apple Music public API, by artist ID
+#   songs → Apple Music + Deezer; Spotify when app credentials are present
 # Commits only when something actually changed.
 
 on:
   schedule:
-    - cron: "0 6 * * 1"        # every Monday, 06:00 UTC
+    - cron: "0 6 * * *"        # songs daily at 06:00 UTC
   workflow_dispatch:           # or run it by hand from the Actions tab
   push:
     paths:
@@ -17,6 +17,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: catalogue-main
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -32,10 +36,16 @@ jobs:
         run: python -m pip install --quiet --disable-pip-version-check pillow
 
       - name: Sync books
-        run: python scripts/fetch-books.py
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != schedule ] || [ "$(date -u +%u)" = 1 ]; then
+            python scripts/fetch-books.py
+          fi
         continue-on-error: true     # Amazon can rate-limit; never fail the whole job
 
       - name: Sync songs
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
         run: python scripts/fetch-songs.py
         continue-on-error: true
 

@@ -339,22 +339,39 @@ function renderSongs() {
 
     const foot = el('div', 'song-foot');
     foot.appendChild(el('span', 'song-year', (s.released || '').slice(0, 4) || (s.genre || '')));
-    if (s.url) {
-      const link = el('a', 'song-link', tr('sg.open'));
-      link.href = s.url;
+    const platformNames = { apple: 'Apple Music', deezer: 'Deezer', spotify: 'Spotify' };
+    const available = s.links && Object.keys(s.links).length ? s.links : { apple: s.url };
+    const services = el('div', 'song-services');
+    for (const platform of Object.keys(platformNames)) {
+      const url = available[platform];
+      if (!url) continue;
+      const link = el('a', 'song-link', platformNames[platform]);
+      link.href = url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      arrow.setAttribute('viewBox', '0 0 24 24');
-      arrow.setAttribute('fill', 'none');
-      arrow.setAttribute('stroke', 'currentColor');
-      arrow.setAttribute('stroke-width', '2');
-      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', 'M7 17 17 7');
-      arrow.appendChild(path);
-      link.appendChild(arrow);
-      foot.appendChild(link);
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden','true');
+      if (platform === 'spotify') {
+        const logo = document.querySelector('a.social-icon[aria-label="Spotify"] svg');
+        if (logo) {
+          const mark = logo.cloneNode(true);
+          mark.classList.add('spotify-symbol');
+          mark.setAttribute('aria-hidden','true');
+          link.prepend(mark);
+        }
+      } else {
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        arrow.setAttribute('d', 'M7 17 17 7');
+        svg.appendChild(arrow);
+        link.appendChild(svg);
+      }
+      services.appendChild(link);
     }
+    if (services.children.length) foot.appendChild(services);
     card.appendChild(foot);
     grid.appendChild(card);
   });
@@ -368,10 +385,23 @@ async function loadCatalogue() {
     if (res.ok) { const d = await res.json(); catalogue.books = d.books || []; renderBooks(); }
   } catch { /* keep the static fallback card */ }
 
+  const rawBase = 'https://raw.githubusercontent.com/jrispace/sylvenson-richard/main/';
   try {
     const res = await fetch('songs.json', { cache: 'no-store' });
     if (res.ok) { const d = await res.json(); catalogue.songs = d.songs || []; renderSongs(); }
-  } catch { /* section stays empty */ }
+  } catch { /* try the live catalogue below */ }
+  try {
+    // GitHub Actions can update this public feed without waiting for a Pages rebuild.
+    const res = await fetch(rawBase + 'songs.json', { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!Array.isArray(data.songs)) return;
+    catalogue.songs = data.songs.map((song) => ({
+      ...song,
+      art: /^songs\/[0-9]+\.jpg$/.test(song.art || '') ? rawBase + song.art : song.art,
+    }));
+    renderSongs();
+  } catch { /* keep the last published local catalogue */ }
 }
 
 document.addEventListener('langchange', () => {

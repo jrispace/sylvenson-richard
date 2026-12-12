@@ -14,6 +14,8 @@ import pathlib
 import re
 import shutil
 import subprocess
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import unicodedata
@@ -121,9 +123,26 @@ class RejectRedirect(urllib.request.HTTPRedirectHandler):
 
 def json_request(url, *, data=None, headers=None):
     # Do not resend authorization headers to destinations supplied in redirects.
-    req = urllib.request.Request(url, data=data, headers={"User-Agent": "JRiSpace Music Catalogue/1.0", **(headers or {})})
-    with urllib.request.build_opener(RejectRedirect).open(req, timeout=9) as response:
-        return json.load(response)
+    req = urllib.request.Request(url, data=data, headers={
+        "Accept": "application/json",
+        "User-Agent": "JRiSpace Music Catalogue/1.0 (https://ceo.jrispace.com/)",
+        **(headers or {}),
+    })
+    opener = urllib.request.build_opener(RejectRedirect)
+    for attempt in range(2):
+        try:
+            with opener.open(req, timeout=9) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as err:
+            if attempt or err.code not in (429, 502, 503, 504):
+                raise
+            retry_after = err.headers.get("Retry-After") or ""
+            if err.code == 429 and not retry_after.isdigit():
+                raise
+            delay = int(retry_after) if retry_after.isdigit() else 2
+            if delay > 15:
+                raise
+            time.sleep(max(2, delay))
 
 
 def paged(start, host, field, *, headers=None):
@@ -327,6 +346,8 @@ def main() -> int:
             status[name] = len(songs)
             print(f"{name}: {len(songs)} attributed tracks")
             raw.extend(songs)
+        except urllib.error.HTTPError as err:
+            print(f"{name}: HTTP {err.code} at {urllib.parse.urlsplit(err.url).hostname}; keeping previous tracks from this source")
         except (OSError, ValueError, KeyError, TypeError) as err:
             print(f"{name}: {type(err).__name__}; keeping previous tracks from this source")
     songs = assemble(raw, previous.get("songs", []))

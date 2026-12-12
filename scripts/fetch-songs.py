@@ -20,6 +20,7 @@ import re
 import shutil
 import subprocess
 import urllib.parse
+import unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SONGS_DIR = ROOT / "songs"
@@ -37,6 +38,29 @@ ARTIST_IDS = [
 ]
 NAME_TERMS = ["Richaerly", "Sylvenson Richard"]
 COUNTRY = "US"
+
+BLOCKED_CREDIT = re.compile(r"\b(?:kerencia|querencia)\s+(?:borgelin|bojelin)\b")
+BLOCKED_TITLE = "vivate la vida"
+BLOCKED_APPLE_IDS = {"1332065887"}
+
+
+def normalized(value: object) -> str:
+    text = unicodedata.normalize("NFKD", str(value or "")).casefold()
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", " ", text).strip()
+
+
+def is_excluded(row: dict) -> bool:
+    title = row.get("trackName") or row.get("title")
+    return (
+        str(row.get("trackId") or row.get("id")) in BLOCKED_APPLE_IDS
+        or normalized(title) == BLOCKED_TITLE
+        or normalized(title).startswith(BLOCKED_TITLE + " feat ")
+        or any(BLOCKED_CREDIT.search(normalized(row.get(k))) for k in (
+            "artist", "artistName", "artists", "credits", "album", "collectionName", "title", "trackName"
+        ))
+    )
+
 
 
 def api(params: dict) -> dict:
@@ -122,6 +146,8 @@ def main() -> int:
 
     songs = []
     for t in seen.values():
+        if is_excluded(t):
+            continue
         songs.append({
             "id": str(t["trackId"]),
             "title": t.get("trackName"),

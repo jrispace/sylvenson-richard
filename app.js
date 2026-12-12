@@ -289,12 +289,23 @@ function togglePreview(song, card) {
   previewAudio.play().then(() => setPlaying(song.id)).catch(() => setPlaying(null));
 }
 
+
+function isExcludedSong(song) {
+  const normalize = (value) => String(value ?? '').normalize('NFKD')
+    .replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const title = normalize(song.title);
+  const credited = [song.artist, song.artists, song.credits, song.album, song.title];
+  return String(song.id) === '1332065887'
+    || title === 'vivate la vida' || title.startsWith('vivate la vida feat ')
+    || credited.some((value) => /\b(?:kerencia|querencia)\s+(?:borgelin|bojelin)\b/.test(normalize(value)));
+}
+
 function renderSongs() {
   const grid = document.getElementById('songsGrid');
   if (!grid || !catalogue.songs || !catalogue.songs.length) return;
 
   grid.textContent = '';
-  catalogue.songs.forEach((s) => {
+  catalogue.songs.filter((s) => !isExcludedSong(s)).forEach((s) => {
     const card = el('article', 'song-card');
     card.dataset.songId = s.id;
 

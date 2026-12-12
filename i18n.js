@@ -2,6 +2,9 @@
    Author: JRiSpace | Sylvenson Richard */
 const I18N = {
   en: {
+    "pf.visualizer.meta": "Web app · Mac beta",
+    "pf.visualizer.desc": "Turn your cover art and song into a vertical video with a real audio waveform and synced lyrics. Your files stay on your device.",
+    "pf.visualizer.open": "Open studio",
     "links.tag": "Connect & support",
     "links.title": "Find me online",
     "links.desc": "Explore my work, follow me on social media, or get in touch to support what I create.",
@@ -157,6 +160,9 @@ const I18N = {
     'wa.label': 'Chat with me on WhatsApp',
 },
   fr: {
+    "pf.visualizer.meta": "Application web · Bêta Mac",
+    "pf.visualizer.desc": "Créez une vidéo verticale à partir de votre pochette et de votre chanson, avec sa forme d’onde réelle et des paroles synchronisées. Vos fichiers restent sur votre appareil.",
+    "pf.visualizer.open": "Ouvrir le studio",
     "links.tag": "Liens et soutien",
     "links.title": "Retrouvez-moi en ligne",
     "links.desc": "Découvrez mon travail, suivez-moi sur les réseaux ou contactez-moi pour soutenir mes projets.",
@@ -312,6 +318,9 @@ const I18N = {
     'wa.label': 'Parlez-moi sur WhatsApp',
 },
   ht: {
+    "pf.visualizer.meta": "Aplikasyon wèb · Beta pou Mac",
+    "pf.visualizer.desc": "Fè yon videyo vètikal ak pòchèt ou ak chante ou, avèk fòm ond reyèl odyo a ak pawòl ki mache ak mizik la. Fichye w yo rete sou aparèy ou.",
+    "pf.visualizer.open": "Louvri estidyo a",
     "links.tag": "Lyen ak sipò",
     "links.title": "Jwenn mwen sou entènèt",
     "links.desc": "Dekouvri travay mwen, swiv mwen sou rezo sosyal yo oswa kontakte mwen pou soutni pwojè mwen yo.",
@@ -466,6 +475,9 @@ const I18N = {
     'wa.label': 'Pale avè m sou WhatsApp',
 },
   es: {
+    "pf.visualizer.meta": "App web · Beta para Mac",
+    "pf.visualizer.desc": "Convierte tu portada y tu canción en un video vertical con la onda real del audio y la letra sincronizada. Tus archivos se quedan en tu dispositivo.",
+    "pf.visualizer.open": "Abrir el estudio",
     "links.tag": "Enlaces y apoyo",
     "links.title": "Encuéntrame en línea",
     "links.desc": "Conoce mi trabajo, sígueme en redes o escríbeme para apoyar lo que hago.",

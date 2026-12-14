@@ -2,6 +2,8 @@
    Author: JRiSpace | Sylvenson Richard */
 const I18N = {
   en: {
+    'pf.transfer.meta': 'Web app',
+    'pf.transfer.desc': 'A service portal for domestic and international transfers and top-ups. Explore the options and request information.',
     "pf.visualizer.meta": "Web app · Mac beta",
     "pf.visualizer.desc": "Turn your cover art and song into a vertical video with a real audio waveform and synced lyrics. Your files stay on your device.",
     "pf.visualizer.open": "Open studio",
@@ -160,6 +162,8 @@ const I18N = {
     'wa.label': 'Chat with me on WhatsApp',
 },
   fr: {
+    'pf.transfer.meta': 'Application web',
+    'pf.transfer.desc': 'Un portail de services de transferts et de recharges au pays et à l’international. Découvrez les options et demandez des renseignements.',
     "pf.visualizer.meta": "Application web · Bêta Mac",
     "pf.visualizer.desc": "Créez une vidéo verticale à partir de votre pochette et de votre chanson, avec sa forme d’onde réelle et des paroles synchronisées. Vos fichiers restent sur votre appareil.",
     "pf.visualizer.open": "Ouvrir le studio",
@@ -318,6 +322,8 @@ const I18N = {
     'wa.label': 'Parlez-moi sur WhatsApp',
 },
   ht: {
+    'pf.transfer.meta': 'Aplikasyon wèb',
+    'pf.transfer.desc': 'Yon pòtal sèvis pou transfè ak rechaj lokal ak entènasyonal. Dekouvri opsyon yo epi mande enfòmasyon.',
     "pf.visualizer.meta": "Aplikasyon wèb · Beta pou Mac",
     "pf.visualizer.desc": "Fè yon videyo vètikal ak pòchèt ou ak chante ou, avèk fòm ond reyèl odyo a ak pawòl ki mache ak mizik la. Fichye w yo rete sou aparèy ou.",
     "pf.visualizer.open": "Louvri estidyo a",
@@ -475,6 +481,8 @@ const I18N = {
     'wa.label': 'Pale avè m sou WhatsApp',
 },
   es: {
+    'pf.transfer.meta': 'App web',
+    'pf.transfer.desc': 'Un portal de servicios de transferencias y recargas nacionales e internacionales. Consulta las opciones y solicita información.',
     "pf.visualizer.meta": "App web · Beta para Mac",
     "pf.visualizer.desc": "Convierte tu portada y tu canción en un video vertical con la onda real del audio y la letra sincronizada. Tus archivos se quedan en tu dispositivo.",
     "pf.visualizer.open": "Abrir el estudio",

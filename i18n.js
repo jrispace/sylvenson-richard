@@ -2,6 +2,7 @@
    Author: JRiSpace | Sylvenson Richard */
 const I18N = {
   en: {
+    "booking.hero": "Book a consultation",
     "booking.cta": "Book a web design consultation",
     "booking.details": "30 minutes · R$ 175.00 · Pay upfront on InfinitePay",
     'pf.transfer.meta': 'Web app',
@@ -164,6 +165,7 @@ const I18N = {
     'wa.label': 'Chat with me on WhatsApp',
 },
   fr: {
+    "booking.hero": "Prendre rendez-vous",
     "booking.cta": "Réserver une consultation en design web",
     "booking.details": "30 minutes · 175,00 R$ · Paiement à l’avance sur InfinitePay",
     'pf.transfer.meta': 'Application web',
@@ -326,6 +328,7 @@ const I18N = {
     'wa.label': 'Parlez-moi sur WhatsApp',
 },
   ht: {
+    "booking.hero": "Pran yon randevou",
     "booking.cta": "Pran yon randevou pou konsepsyon sit entènèt",
     "booking.details": "30 minit · R$ 175,00 · Peye davans sou InfinitePay",
     'pf.transfer.meta': 'Aplikasyon wèb',
@@ -487,6 +490,7 @@ const I18N = {
     'wa.label': 'Pale avè m sou WhatsApp',
 },
   es: {
+    "booking.hero": "Agendar una cita",
     "booking.cta": "Reserva una consulta de diseño web",
     "booking.details": "30 minutos · R$ 175,00 · Pago anticipado en InfinitePay",
     'pf.transfer.meta': 'App web',

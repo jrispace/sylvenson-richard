@@ -1656,3 +1656,7 @@ body.nav-locked { overflow: hidden; }
 
 .song-services { display:flex; flex-wrap:wrap; gap:5px 11px; justify-content:flex-end; }
 .song-services .spotify-symbol { color:#1ed760; flex:none; }
+
+.portfolio-consult { margin: 0 0 2rem; scroll-margin-top: 6rem; }
+.portfolio-consult .btn { max-width: 100%; text-align: center; white-space: normal; }
+.portfolio-consult p { margin: .65rem 0 0; font-size: .9rem; }
